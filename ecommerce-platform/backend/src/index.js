@@ -1089,6 +1089,79 @@ async function syncMediaRelationsAndNav(strapi, fileMap) {
       }
     }
 
+    // 10. Ensure "contact" CMS Page has editable Direct Channels & Location Map
+    const contactPage = await strapi.documents('api::page.page').findFirst({
+      filters: { slug: 'contact' },
+      populate: ['bottomSections', 'contactChannels'],
+      status: 'published',
+    });
+    if (contactPage) {
+      const globalDoc = await strapi.documents('api::global.global').findFirst();
+      const contactUpdate = {};
+
+      if (!contactPage.contactCardTitle) {
+        contactUpdate.contactCardTitle = 'Direct Channels';
+      }
+      if (!contactPage.contactFormTitle) {
+        contactUpdate.contactFormTitle = 'Send a Message';
+      }
+      if (!contactPage.contactChannels || contactPage.contactChannels.length === 0) {
+        const email = globalDoc?.contactEmail || 'concierge@ateliernord.example';
+        const phone = globalDoc?.contactPhone || '+1 (415) 555-0194';
+        const address =
+          globalDoc?.contactAddress || '420 Jackson Square, Suite 300, San Francisco, CA 94111';
+        contactUpdate.contactChannels = [
+          {
+            label: 'Email',
+            value: email,
+            href: `mailto:${email}`,
+            isVisible: true,
+          },
+          {
+            label: 'Phone',
+            value: phone,
+            href: `tel:${phone.replace(/[^+\d]/g, '')}`,
+            isVisible: true,
+          },
+          {
+            label: 'Showroom',
+            value: address,
+            href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
+            isVisible: true,
+          },
+        ];
+      }
+      if (!contactPage.bottomSections || contactPage.bottomSections.length === 0) {
+        contactUpdate.bottomSections = [
+          {
+            __component: 'sections.map-embed',
+            isVisible: true,
+            eyebrow: 'Visit Our Showroom',
+            title: 'Find the Atelier Nord Studio',
+            subtitle: 'Experience our lighting, ceramics, and acoustic collection in person.',
+            addressLabel: '420 Jackson Square, Suite 300, San Francisco, CA 94111',
+            hoursLabel: 'Mon – Fri · 9:00 AM – 6:00 PM PST',
+            mapEmbedUrl:
+              'https://maps.google.com/maps?q=420%20Jackson%20Square%20San%20Francisco%20CA%2094111&t=&z=15&ie=UTF8&iwloc=&output=embed',
+            directionsLabel: 'Get Directions →',
+            directionsUrl:
+              'https://www.google.com/maps/search/?api=1&query=420+Jackson+Square+San+Francisco+CA+94111',
+          },
+        ];
+      }
+
+      if (Object.keys(contactUpdate).length > 0) {
+        await strapi.documents('api::page.page').update({
+          documentId: contactPage.documentId,
+          data: contactUpdate,
+          status: 'published',
+        });
+        strapi.log.info(
+          `[seed] Updated Contact CMS Page fields: ${Object.keys(contactUpdate).join(', ')}`,
+        );
+      }
+    }
+
     strapi.log.info('[media] Synced Media Library folders & linked all relations.');
   } catch (err) {
     strapi.log.error(`[media] Sync failed: ${err.message}`);

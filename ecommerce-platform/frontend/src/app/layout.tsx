@@ -9,6 +9,7 @@ import '@/styles/product.css';
 import '@/styles/checkout.css';
 import '@/styles/account.css';
 import '@/styles/blog.css';
+import '@/styles/new-year-popup.css';
 import { getGlobalSettings } from '@/lib/strapi';
 import { buildMetadata } from '@/lib/seo';
 import { AuthProvider } from '@/context/AuthContext';
@@ -16,6 +17,7 @@ import { CartProvider } from '@/context/CartContext';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { AiAssistantLoader } from '@/components/ai/AiAssistantLoader';
+import { NewYearPopup } from '@/components/ui/NewYearPopup';
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin'],
@@ -68,6 +70,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               }
               currencySymbol={settings?.currencySymbol || '$'}
             />
+            <NewYearPopup />
           </CartProvider>
         </AuthProvider>
       </body>

@@ -11,6 +11,7 @@ import { SplitContentSection } from './SplitContentSection';
 import { MetricsBandSection } from './MetricsBandSection';
 import { PillarsGridSection } from './PillarsGridSection';
 import { FaqListSection } from './FaqListSection';
+import { MapEmbedSection } from './MapEmbedSection';
 
 export function SectionRenderer({
   sections,
@@ -53,6 +54,8 @@ export function SectionRenderer({
               return <PillarsGridSection key={key} data={section} />;
             case 'sections.faq-list':
               return <FaqListSection key={key} data={section} />;
+            case 'sections.map-embed':
+              return <MapEmbedSection key={key} data={section} />;
             default:
               return null;
           }

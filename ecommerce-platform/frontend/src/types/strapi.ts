@@ -78,6 +78,14 @@ export interface FaqItem {
   category?: string;
 }
 
+export interface ContactChannelItem {
+  id?: number;
+  label: string;
+  value: string;
+  href?: string;
+  isVisible?: boolean;
+}
+
 export interface GlobalSettings {
   siteName: string;
   siteTagline?: string;
@@ -261,6 +269,20 @@ export interface FaqListSection {
   items: FaqItem[];
 }
 
+export interface MapEmbedSection {
+  __component: 'sections.map-embed';
+  id?: number;
+  isVisible?: boolean;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  addressLabel?: string;
+  hoursLabel?: string;
+  mapEmbedUrl: string;
+  directionsLabel?: string;
+  directionsUrl?: string;
+}
+
 export type DynamicSection =
   | HeroBannerSection
   | CategoryGridSection
@@ -272,7 +294,8 @@ export type DynamicSection =
   | SplitContentSection
   | MetricsBandSection
   | PillarsGridSection
-  | FaqListSection;
+  | FaqListSection
+  | MapEmbedSection;
 
 export interface HomePageData {
   title: string;
@@ -293,6 +316,9 @@ export interface CmsPageData {
   pageType: 'standard' | 'contact' | 'faq' | 'policy';
   faqItems?: FaqItem[];
   highlights?: BrandHighlight[];
+  contactCardTitle?: string;
+  contactChannels?: ContactChannelItem[];
+  contactFormTitle?: string;
   sections?: DynamicSection[];
   bottomSections?: DynamicSection[];
   lastUpdatedLabel?: string;

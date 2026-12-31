@@ -1,0 +1,863 @@
+/* ==========================================================================
+   New Year 2027 Luxury Gala Popup, Mini Firework Bursts & Rising Balloons
+   Standalone vanilla CSS — zero inline styles, zero Tailwind, GPU-only motion
+   ========================================================================== */
+
+/* Lock background page scrolling while popup is open */
+html.ny-popup-open,
+body.ny-popup-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Full-screen dark gala backdrop */
+.ny-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(197, 155, 56, 0.2) 0%, rgba(10, 34, 64, 0.84) 48%, rgba(4, 14, 28, 0.94) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.ny-overlay--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Non-interactive animation layers */
+.ny-fireworks-layer,
+.ny-confetti-layer,
+.ny-balloons-layer,
+.ny-sparkles-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ny-fireworks-layer {
+  z-index: 1001;
+}
+
+.ny-confetti-layer {
+  z-index: 1001;
+}
+
+.ny-balloons-layer {
+  z-index: 1001;
+}
+
+.ny-sparkles-layer {
+  z-index: 1001;
+}
+
+.ny-glitter-layer,
+.ny-shimmer-rain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1003;
+}
+
+/* Radiant breathing golden halo behind the card */
+.ny-card-halo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(640px, 94vw);
+  height: min(560px, 84vh);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 130, 0.34) 0%,
+    rgba(197, 155, 56, 0.16) 42%,
+    transparent 72%
+  );
+  transform: translate3d(-50%, -50%, 0) scale(0.95);
+  pointer-events: none;
+  z-index: 1001;
+  will-change: transform, opacity;
+  animation: ny-halo-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes ny-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(-50%, -50%, 0) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1.06);
+  }
+}
+
+/* Sparkling 4-point diamond stars ("chamkile") */
+.ny-glitter {
+  position: absolute;
+  top: var(--gl-top, 20%);
+  left: var(--gl-left, 20%);
+  width: var(--gl-size, 18px);
+  height: var(--gl-size, 18px);
+  background: radial-gradient(circle, #ffffff 0%, var(--gl-color, #ffe082) 55%, transparent 100%);
+  clip-path: polygon(
+    50% 0%,
+    60% 38%,
+    100% 50%,
+    60% 62%,
+    50% 100%,
+    40% 62%,
+    0% 50%,
+    40% 38%
+  );
+  filter: drop-shadow(0 0 8px var(--gl-color, #ffe082));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ny-glitter-twinkle var(--gl-duration, 2.2s) ease-in-out var(--gl-delay, 0s) infinite;
+}
+
+@keyframes ny-glitter-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.22) rotate(45deg);
+  }
+  60% {
+    opacity: 0.45;
+    transform: scale(0.7) rotate(90deg);
+  }
+  80% {
+    opacity: 0.95;
+    transform: scale(1.05) rotate(135deg);
+  }
+}
+
+.ny-glitter--1  { --gl-top: 10%; --gl-left: 14%; --gl-size: 20px; --gl-color: #fff2b2; --gl-duration: 2.3s; --gl-delay: 0.1s; }
+.ny-glitter--2  { --gl-top: 14%; --gl-left: 34%; --gl-size: 14px; --gl-color: #ffd43b; --gl-duration: 1.9s; --gl-delay: 0.6s; }
+.ny-glitter--3  { --gl-top: 9%;  --gl-left: 62%; --gl-size: 22px; --gl-color: #ffffff; --gl-duration: 2.6s; --gl-delay: 0.3s; }
+.ny-glitter--4  { --gl-top: 15%; --gl-left: 86%; --gl-size: 18px; --gl-color: #ffe082; --gl-duration: 2.1s; --gl-delay: 0.9s; }
+.ny-glitter--5  { --gl-top: 28%; --gl-left: 22%; --gl-size: 16px; --gl-color: #ff99ac; --gl-duration: 2.5s; --gl-delay: 1.2s; }
+.ny-glitter--6  { --gl-top: 27%; --gl-left: 78%; --gl-size: 20px; --gl-color: #fff2b2; --gl-duration: 2.0s; --gl-delay: 0.4s; }
+.ny-glitter--7  { --gl-top: 44%; --gl-left: 7%;  --gl-size: 22px; --gl-color: #ffd43b; --gl-duration: 2.8s; --gl-delay: 0.7s; }
+.ny-glitter--8  { --gl-top: 46%; --gl-left: 93%; --gl-size: 18px; --gl-color: #74c0fc; --gl-duration: 2.4s; --gl-delay: 1.1s; }
+.ny-glitter--9  { --gl-top: 62%; --gl-left: 16%; --gl-size: 15px; --gl-color: #63e6be; --gl-duration: 2.2s; --gl-delay: 0.2s; }
+.ny-glitter--10 { --gl-top: 64%; --gl-left: 84%; --gl-size: 21px; --gl-color: #fff2b2; --gl-duration: 2.7s; --gl-delay: 1.4s; }
+.ny-glitter--11 { --gl-top: 82%; --gl-left: 12%; --gl-size: 18px; --gl-color: #ffd43b; --gl-duration: 2.1s; --gl-delay: 0.8s; }
+.ny-glitter--12 { --gl-top: 85%; --gl-left: 36%; --gl-size: 14px; --gl-color: #ffffff; --gl-duration: 1.8s; --gl-delay: 0.5s; }
+.ny-glitter--13 { --gl-top: 84%; --gl-left: 65%; --gl-size: 20px; --gl-color: #ffe082; --gl-duration: 2.5s; --gl-delay: 1.0s; }
+.ny-glitter--14 { --gl-top: 80%; --gl-left: 88%; --gl-size: 17px; --gl-color: #ff99ac; --gl-duration: 2.3s; --gl-delay: 1.6s; }
+/* Subtle framing stars near card corners */
+.ny-glitter--15 { --gl-top: 23%; --gl-left: 31%; --gl-size: 16px; --gl-color: #fff6d6; --gl-duration: 1.7s; --gl-delay: 0.15s; }
+.ny-glitter--16 { --gl-top: 76%; --gl-left: 69%; --gl-size: 16px; --gl-color: #fff6d6; --gl-duration: 1.9s; --gl-delay: 0.75s; }
+
+/* Shimmering falling glitter dust / metallic sequins */
+.ny-flake {
+  position: absolute;
+  top: -24px;
+  left: var(--fl-left, 50%);
+  width: var(--fl-size, 6px);
+  height: var(--fl-size, 6px);
+  border-radius: var(--fl-radius, 2px);
+  background: linear-gradient(135deg, #ffffff 0%, var(--fl-color, #ffe082) 100%);
+  box-shadow: 0 0 8px var(--fl-color, #ffe082);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ny-flake-fall var(--fl-duration, 5.5s) linear var(--fl-delay, 0s) infinite;
+}
+
+@keyframes ny-flake-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  35% {
+    opacity: 0.35;
+    transform: translate3d(var(--fl-drift, 18px), 34vh, 0) rotate(140deg) scale(1.1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(calc(var(--fl-drift, 18px) * -0.7), 62vh, 0) rotate(280deg) scale(0.8);
+  }
+  82% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--fl-drift, 18px) * 0.5), 88vh, 0) rotate(400deg) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 108vh, 0) rotate(520deg) scale(0.5);
+  }
+}
+
+.ny-flake--1  { --fl-left: 5%;  --fl-size: 6px; --fl-color: #ffe082; --fl-drift: 20px;  --fl-duration: 5.2s; --fl-delay: 0s;    --fl-radius: 9999px; }
+.ny-flake--2  { --fl-left: 11%; --fl-size: 7px; --fl-color: #ffffff; --fl-drift: -16px; --fl-duration: 6.1s; --fl-delay: 1.2s; }
+.ny-flake--3  { --fl-left: 18%; --fl-size: 5px; --fl-color: #ffd43b; --fl-drift: 18px;  --fl-duration: 4.9s; --fl-delay: 0.6s;  --fl-radius: 9999px; }
+.ny-flake--4  { --fl-left: 25%; --fl-size: 6px; --fl-color: #ff8fa3; --fl-drift: -20px; --fl-duration: 5.8s; --fl-delay: 2.0s; }
+.ny-flake--5  { --fl-left: 32%; --fl-size: 5px; --fl-color: #fff6d6; --fl-drift: 14px;  --fl-duration: 6.4s; --fl-delay: 0.9s;  --fl-radius: 9999px; }
+.ny-flake--6  { --fl-left: 39%; --fl-size: 7px; --fl-color: #dfba58; --fl-drift: -18px; --fl-duration: 5.3s; --fl-delay: 1.7s; }
+.ny-flake--7  { --fl-left: 46%; --fl-size: 5px; --fl-color: #ffffff; --fl-drift: 22px;  --fl-duration: 6.0s; --fl-delay: 2.6s;  --fl-radius: 9999px; }
+.ny-flake--8  { --fl-left: 53%; --fl-size: 6px; --fl-color: #ffe082; --fl-drift: -14px; --fl-duration: 5.1s; --fl-delay: 0.4s; }
+.ny-flake--9  { --fl-left: 60%; --fl-size: 6px; --fl-color: #63e6be; --fl-drift: 16px;  --fl-duration: 6.2s; --fl-delay: 1.5s;  --fl-radius: 9999px; }
+.ny-flake--10 { --fl-left: 67%; --fl-size: 7px; --fl-color: #ffd43b; --fl-drift: -22px; --fl-duration: 5.5s; --fl-delay: 2.3s; }
+.ny-flake--11 { --fl-left: 73%; --fl-size: 5px; --fl-color: #ffffff; --fl-drift: 18px;  --fl-duration: 4.8s; --fl-delay: 0.8s;  --fl-radius: 9999px; }
+.ny-flake--12 { --fl-left: 79%; --fl-size: 6px; --fl-color: #dfba58; --fl-drift: -16px; --fl-duration: 5.9s; --fl-delay: 1.9s; }
+.ny-flake--13 { --fl-left: 85%; --fl-size: 5px; --fl-color: #74c0fc; --fl-drift: 20px;  --fl-duration: 6.3s; --fl-delay: 0.3s;  --fl-radius: 9999px; }
+.ny-flake--14 { --fl-left: 90%; --fl-size: 7px; --fl-color: #ffe082; --fl-drift: -18px; --fl-duration: 5.4s; --fl-delay: 2.8s; }
+.ny-flake--15 { --fl-left: 95%; --fl-size: 5px; --fl-color: #fff6d6; --fl-drift: -14px; --fl-duration: 5.7s; --fl-delay: 1.1s;  --fl-radius: 9999px; }
+.ny-flake--16 { --fl-left: 42%; --fl-size: 6px; --fl-color: #c084fc; --fl-drift: 14px;  --fl-duration: 6.5s; --fl-delay: 3.1s;  --fl-radius: 9999px; }
+
+/* ==========================================================================
+   Luxury Midnight-Navy & Metallic-Gold Gala Card
+   ========================================================================== */
+.ny-dialog {
+  position: relative;
+  z-index: 1002;
+  width: 100%;
+  max-width: 510px;
+  padding: 3rem 2.5rem 2.3rem;
+  border-radius: 26px;
+  border: 1.5px solid rgba(223, 186, 88, 0.65);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(223, 186, 88, 0.22) 0%, transparent 56%),
+    radial-gradient(circle at 100% 100%, rgba(197, 155, 56, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #0f2f58 0%, #0a2240 52%, #06162b 100%);
+  box-shadow:
+    0 36px 90px rgba(2, 9, 20, 0.68),
+    0 0 60px rgba(197, 155, 56, 0.22),
+    0 1px 0 rgba(255, 240, 194, 0.35) inset;
+  text-align: center;
+  color: #f8f7f3;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.88);
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ny-dialog--open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Delicate Inner Gold Double Frame */
+.ny-dialog-frame {
+  position: absolute;
+  inset: 11px;
+  border-radius: 17px;
+  border: 1px solid rgba(223, 186, 88, 0.28);
+  pointer-events: none;
+}
+
+/* Subtle diagonal gold light sweep on open */
+.ny-dialog-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 240, 194, 0.11) 48%,
+    rgba(255, 240, 194, 0.18) 50%,
+    rgba(255, 240, 194, 0.08) 52%,
+    transparent 62%
+  );
+  pointer-events: none;
+  transform: translate3d(-65%, 0, 0);
+  animation: ny-sheen-sweep 5.5s ease-in-out 0.35s infinite;
+}
+
+@keyframes ny-sheen-sweep {
+  0%,
+  20% {
+    transform: translate3d(-65%, 0, 0);
+  }
+  50%,
+  100% {
+    transform: translate3d(65%, 0, 0);
+  }
+}
+
+/* Tiny decorative corner stars inside the gold frame */
+.ny-corner {
+  position: absolute;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: rgba(223, 186, 88, 0.65);
+  pointer-events: none;
+}
+
+.ny-corner--tl { top: 20px; left: 22px; }
+.ny-corner--tr { top: 20px; right: 22px; opacity: 0; }
+.ny-corner--bl { bottom: 18px; left: 22px; }
+.ny-corner--br { bottom: 18px; right: 22px; }
+
+/* Close ('X') button at top-right */
+.ny-close-btn {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 186, 88, 0.42);
+  background-color: rgba(6, 22, 43, 0.65);
+  color: #f3e4bd;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ny-close-btn:hover {
+  background-color: #c59b38;
+  border-color: #dfba58;
+  color: #06162b;
+  transform: rotate(90deg) scale(1.06);
+}
+
+.ny-close-btn:focus-visible {
+  outline: 2px solid #dfba58;
+  outline-offset: 2px;
+}
+
+/* Festive Eyebrow Pill */
+.ny-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 1rem;
+  margin-bottom: 1.05rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 186, 88, 0.48);
+  background: rgba(197, 155, 56, 0.14);
+  color: #f3d98b;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Shimmering Metallic Gold Display Year */
+.ny-year {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 0.15rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(3.6rem, 8.2vw, 5.1rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.06em;
+  background: linear-gradient(
+    115deg,
+    #b68924 0%,
+    #f6e3a1 28%,
+    #fff6d6 48%,
+    #d4a63a 70%,
+    #f3d98b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(197, 155, 56, 0.34));
+  animation: ny-gold-shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes ny-gold-shimmer {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* Elegant Ivory Heading */
+.ny-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.95rem, 4.2vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.14;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+/* Star-centered Gold Rule Divider */
+.ny-divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 1.15rem auto 1.2rem;
+  width: 148px;
+}
+
+.ny-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(223, 186, 88, 0.8), transparent);
+}
+
+.ny-divider-star {
+  font-size: 0.78rem;
+  color: #dfba58;
+  line-height: 1;
+}
+
+/* Warm Greeting Copy */
+.ny-message {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto 1.95rem;
+  max-width: 39ch;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: rgba(248, 247, 243, 0.84);
+}
+
+/* Metallic Gold CTA Button */
+.ny-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.ny-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 224px;
+  padding: 0.95rem 2rem;
+  border-radius: 9999px;
+  border: 1px solid #f6e3a1;
+  background: linear-gradient(135deg, #dfba58 0%, #c59b38 55%, #a67f24 100%);
+  color: #06162b;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 14px 32px rgba(197, 155, 56, 0.36),
+    0 1px 0 rgba(255, 250, 230, 0.7) inset;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.ny-cta-btn:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  filter: brightness(1.08);
+  box-shadow:
+    0 18px 40px rgba(223, 186, 88, 0.5),
+    0 1px 0 rgba(255, 252, 240, 0.85) inset;
+}
+
+.ny-cta-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Subtle Hallmark Line */
+.ny-footer-note {
+  position: relative;
+  z-index: 2;
+  margin: 1.35rem 0 0;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 217, 139, 0.62);
+}
+
+/* ==========================================================================
+   Mini Firework Bursts ("bam jaise chhote chhote") — 6 staggered bursts
+   ========================================================================== */
+.ny-firework {
+  position: absolute;
+  top: var(--fw-top, 24%);
+  left: var(--fw-left, 20%);
+  width: 0;
+  height: 0;
+  transform: scale(var(--fw-scale, 1));
+}
+
+/* Bright pop flash right at center */
+.ny-firework-core {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, var(--fw-color, #dfba58) 55%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.2);
+  will-change: transform, opacity;
+  animation: ny-fw-core var(--fw-duration, 2.8s) cubic-bezier(0.16, 1, 0.3, 1) var(--fw-delay, 0s) infinite;
+}
+
+@keyframes ny-fw-core {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(2.2);
+  }
+  26%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* 12 crisp radial spark rays per mini firework */
+.ny-ray {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 4px;
+  height: var(--fw-len, 30px);
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, transparent 0%, var(--fw-color, #dfba58) 55%, #ffffff 100%);
+  transform-origin: center top;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ny-fw-ray var(--fw-duration, 2.8s) cubic-bezier(0.16, 1, 0.3, 1) var(--fw-delay, 0s) infinite;
+}
+
+@keyframes ny-fw-ray {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--ray-angle, 0deg)) translate3d(0, 6px, 0) scaleY(0.18);
+  }
+  12% {
+    opacity: 1;
+    transform: rotate(var(--ray-angle, 0deg)) translate3d(0, var(--fw-dist, 24px), 0) scaleY(1);
+  }
+  42% {
+    opacity: 0.92;
+    transform: rotate(var(--ray-angle, 0deg)) translate3d(0, calc(var(--fw-dist, 24px) * 1.95), 0) scaleY(0.55);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: rotate(var(--ray-angle, 0deg)) translate3d(0, calc(var(--fw-dist, 24px) * 2.5), 0) scaleY(0.12);
+  }
+}
+
+.ny-ray--1  { --ray-angle: 0deg; }
+.ny-ray--2  { --ray-angle: 30deg; }
+.ny-ray--3  { --ray-angle: 60deg; }
+.ny-ray--4  { --ray-angle: 90deg; }
+.ny-ray--5  { --ray-angle: 120deg; }
+.ny-ray--6  { --ray-angle: 150deg; }
+.ny-ray--7  { --ray-angle: 180deg; }
+.ny-ray--8  { --ray-angle: 210deg; }
+.ny-ray--9  { --ray-angle: 240deg; }
+.ny-ray--10 { --ray-angle: 270deg; }
+.ny-ray--11 { --ray-angle: 300deg; }
+.ny-ray--12 { --ray-angle: 330deg; }
+
+/* Burst positions, sizes, colors & staggered timing */
+.ny-firework--1 { --fw-top: 18%; --fw-left: 16%; --fw-color: #dfba58; --fw-len: 28px; --fw-dist: 24px; --fw-scale: 1.05; --fw-duration: 2.6s; --fw-delay: 0.05s; }
+.ny-firework--2 { --fw-top: 16%; --fw-left: 84%; --fw-color: #ff6b81; --fw-len: 26px; --fw-dist: 22px; --fw-scale: 0.95; --fw-duration: 2.9s; --fw-delay: 0.35s; }
+.ny-firework--3 { --fw-top: 48%; --fw-left: 10%; --fw-color: #38d9a9; --fw-len: 22px; --fw-dist: 18px; --fw-scale: 0.85; --fw-duration: 3.1s; --fw-delay: 0.95s; }
+.ny-firework--4 { --fw-top: 52%; --fw-left: 90%; --fw-color: #74c0fc; --fw-len: 24px; --fw-dist: 20px; --fw-scale: 0.92; --fw-duration: 2.8s; --fw-delay: 1.35s; }
+.ny-firework--5 { --fw-top: 80%; --fw-left: 20%; --fw-color: #c084fc; --fw-len: 22px; --fw-dist: 18px; --fw-scale: 0.82; --fw-duration: 3.2s; --fw-delay: 1.75s; }
+.ny-firework--6 { --fw-top: 78%; --fw-left: 80%; --fw-color: #ffd43b; --fw-len: 26px; --fw-dist: 22px; --fw-scale: 0.9;  --fw-duration: 2.7s; --fw-delay: 0.65s; }
+
+/* ==========================================================================
+   Celebratory Confetti Pop Burst (fires immediately on open)
+   ========================================================================== */
+.ny-confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cf-w, 8px);
+  height: var(--cf-h, 14px);
+  border-radius: var(--cf-radius, 2px);
+  background-color: var(--cf-color, #dfba58);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ny-confetti-pop var(--cf-duration, 2.4s) cubic-bezier(0.16, 0.84, 0.44, 1) var(--cf-delay, 0s) forwards;
+}
+
+@keyframes ny-confetti-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(var(--cf-x, 180px), var(--cf-y, -180px), 0) scale(1) rotate(var(--cf-rot, 240deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--cf-x, 180px) * 1.18), calc(var(--cf-y, -180px) + 140px), 0) scale(0.75) rotate(calc(var(--cf-rot, 240deg) + 220deg));
+  }
+}
+
+.ny-confetti--1  { --cf-x: -360px; --cf-y: -210px; --cf-color: #dfba58; --cf-rot: 260deg;  --cf-delay: 0.05s; --cf-duration: 2.3s; }
+.ny-confetti--2  { --cf-x: -310px; --cf-y: -90px;  --cf-color: #ff6b81; --cf-rot: -220deg; --cf-delay: 0.08s; --cf-duration: 2.5s; --cf-w: 9px; --cf-h: 9px; --cf-radius: 9999px; }
+.ny-confetti--3  { --cf-x: -380px; --cf-y: 45px;   --cf-color: #38d9a9; --cf-rot: 310deg;  --cf-delay: 0.04s; --cf-duration: 2.2s; }
+.ny-confetti--4  { --cf-x: -290px; --cf-y: 170px;  --cf-color: #f3e4bd; --cf-rot: -290deg; --cf-delay: 0.1s;  --cf-duration: 2.6s; }
+.ny-confetti--5  { --cf-x: -210px; --cf-y: -280px; --cf-color: #74c0fc; --cf-rot: 180deg;  --cf-delay: 0.06s; --cf-duration: 2.4s; }
+.ny-confetti--6  { --cf-x: -110px; --cf-y: -310px; --cf-color: #ffd43b; --cf-rot: -340deg; --cf-delay: 0.12s; --cf-duration: 2.5s; --cf-w: 7px; --cf-h: 7px; --cf-radius: 9999px; }
+.ny-confetti--7  { --cf-x: 10px;   --cf-y: -330px; --cf-color: #ff6b81; --cf-rot: 240deg;  --cf-delay: 0.05s; --cf-duration: 2.3s; }
+.ny-confetti--8  { --cf-x: 120px;  --cf-y: -305px; --cf-color: #dfba58; --cf-rot: -210deg; --cf-delay: 0.09s; --cf-duration: 2.6s; }
+.ny-confetti--9  { --cf-x: 225px;  --cf-y: -275px; --cf-color: #c084fc; --cf-rot: 320deg;  --cf-delay: 0.03s; --cf-duration: 2.4s; --cf-w: 9px; --cf-h: 9px; --cf-radius: 9999px; }
+.ny-confetti--10 { --cf-x: 340px;  --cf-y: -210px; --cf-color: #38d9a9; --cf-rot: -260deg; --cf-delay: 0.07s; --cf-duration: 2.5s; }
+.ny-confetti--11 { --cf-x: 390px;  --cf-y: -80px;  --cf-color: #f3e4bd; --cf-rot: 280deg;  --cf-delay: 0.11s; --cf-duration: 2.2s; }
+.ny-confetti--12 { --cf-x: 370px;  --cf-y: 65px;   --cf-color: #ffd43b; --cf-rot: -300deg; --cf-delay: 0.06s; --cf-duration: 2.6s; --cf-w: 8px; --cf-h: 8px; --cf-radius: 9999px; }
+.ny-confetti--13 { --cf-x: 295px;  --cf-y: 175px;  --cf-color: #ff6b81; --cf-rot: 230deg;  --cf-delay: 0.09s; --cf-duration: 2.4s; }
+.ny-confetti--14 { --cf-x: -240px; --cf-y: -180px; --cf-color: #ffd43b; --cf-rot: 195deg;  --cf-delay: 0.16s; --cf-duration: 2.7s; }
+.ny-confetti--15 { --cf-x: 260px;  --cf-y: -165px; --cf-color: #74c0fc; --cf-rot: -185deg; --cf-delay: 0.15s; --cf-duration: 2.8s; }
+.ny-confetti--16 { --cf-x: -175px; --cf-y: 235px;  --cf-color: #c084fc; --cf-rot: 290deg;  --cf-delay: 0.13s; --cf-duration: 2.5s; }
+.ny-confetti--17 { --cf-x: 185px;  --cf-y: 230px;  --cf-color: #38d9a9; --cf-rot: -275deg; --cf-delay: 0.14s; --cf-duration: 2.6s; }
+.ny-confetti--18 { --cf-x: 0px;    --cf-y: 270px;  --cf-color: #dfba58; --cf-rot: 250deg;  --cf-delay: 0.11s; --cf-duration: 2.4s; }
+
+/* ==========================================================================
+   Rising SVG Balloons
+   ========================================================================== */
+.ny-balloon {
+  position: absolute;
+  bottom: -180px;
+  left: var(--ny-left, 50%);
+  width: var(--ny-size, 62px);
+  color: rgba(255, 255, 255, 0.55);
+  will-change: transform, opacity;
+  opacity: 0;
+  animation: ny-balloon-rise var(--ny-duration, 9s) ease-in-out var(--ny-delay, 0s) infinite;
+}
+
+.ny-balloon-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 22px rgba(2, 9, 20, 0.4));
+}
+
+.ny-balloon-body,
+.ny-balloon-knot {
+  fill: var(--ny-color, #c59b38);
+}
+
+.ny-balloon-gloss {
+  opacity: 0.44;
+}
+
+.ny-balloon-gloss-dot {
+  opacity: 0.6;
+}
+
+@keyframes ny-balloon-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.96;
+  }
+  28% {
+    transform: translate3d(var(--ny-sway, 22px), -34vh, 0) rotate(3deg);
+  }
+  52% {
+    transform: translate3d(calc(var(--ny-sway, 22px) * -0.8), -66vh, 0) rotate(-4deg);
+  }
+  78% {
+    transform: translate3d(calc(var(--ny-sway, 22px) * 0.6), -102vh, 0) rotate(2deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(calc(var(--ny-sway, 22px) * -0.4), -138vh, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+.ny-balloon--1  { --ny-left: 3%;  --ny-size: 62px; --ny-color: #dfba58; --ny-duration: 9.2s;  --ny-delay: 0s;    --ny-sway: 24px; }
+.ny-balloon--2  { --ny-left: 11%; --ny-size: 50px; --ny-color: #ff6b81; --ny-duration: 10.6s; --ny-delay: 0.8s;  --ny-sway: -20px; }
+.ny-balloon--3  { --ny-left: 19%; --ny-size: 68px; --ny-color: #3a86b8; --ny-duration: 8.8s;  --ny-delay: 0.3s;  --ny-sway: 26px; }
+.ny-balloon--4  { --ny-left: 28%; --ny-size: 46px; --ny-color: #f3e4bd; --ny-duration: 11.4s; --ny-delay: 1.5s;  --ny-sway: -18px; }
+.ny-balloon--5  { --ny-left: 37%; --ny-size: 54px; --ny-color: #20a684; --ny-duration: 10.1s; --ny-delay: 2.2s;  --ny-sway: 20px; }
+.ny-balloon--6  { --ny-left: 48%; --ny-size: 52px; --ny-color: #ffd43b; --ny-duration: 9.7s;  --ny-delay: 3.1s;  --ny-sway: -24px; }
+.ny-balloon--7  { --ny-left: 60%; --ny-size: 58px; --ny-color: #9b72f5; --ny-duration: 10.9s; --ny-delay: 1.1s;  --ny-sway: 22px; }
+.ny-balloon--8  { --ny-left: 70%; --ny-size: 48px; --ny-color: #ff8c7a; --ny-duration: 9.5s;  --ny-delay: 2.6s;  --ny-sway: -26px; }
+.ny-balloon--9  { --ny-left: 78%; --ny-size: 66px; --ny-color: #dfba58; --ny-duration: 8.6s;  --ny-delay: 0.4s;  --ny-sway: 20px; }
+.ny-balloon--10 { --ny-left: 86%; --ny-size: 52px; --ny-color: #3a86b8; --ny-duration: 11.1s; --ny-delay: 1.8s;  --ny-sway: -22px; }
+.ny-balloon--11 { --ny-left: 92%; --ny-size: 60px; --ny-color: #ff6b81; --ny-duration: 9.9s;  --ny-delay: 0.9s;  --ny-sway: -16px; }
+.ny-balloon--12 { --ny-left: 15%; --ny-size: 44px; --ny-color: #20a684; --ny-duration: 12.2s; --ny-delay: 3.6s;  --ny-sway: 18px; }
+
+/* ==========================================================================
+   Ambient Starlight Sparkles
+   ========================================================================== */
+.ny-sparkle {
+  position: absolute;
+  top: var(--ny-top, 20%);
+  left: var(--ny-left, 50%);
+  width: var(--ny-dot-size, 7px);
+  height: var(--ny-dot-size, 7px);
+  border-radius: 9999px;
+  background-color: var(--ny-dot-color, #fff2c6);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ny-sparkle-twinkle var(--ny-duration, 3.2s) ease-in-out var(--ny-delay, 0s) infinite;
+}
+
+@keyframes ny-sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.45);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(0, -10px, 0) scale(1.25);
+  }
+}
+
+.ny-sparkle--1  { --ny-top: 10%; --ny-left: 10%; --ny-dot-size: 6px; --ny-dot-color: #f6e3a1; --ny-duration: 3.1s; --ny-delay: 0.2s; }
+.ny-sparkle--2  { --ny-top: 24%; --ny-left: 26%; --ny-dot-size: 5px; --ny-dot-color: #ffffff; --ny-duration: 3.8s; --ny-delay: 1.0s; }
+.ny-sparkle--3  { --ny-top: 12%; --ny-left: 44%; --ny-dot-size: 6px; --ny-dot-color: #ff6b81; --ny-duration: 2.9s; --ny-delay: 0.6s; }
+.ny-sparkle--4  { --ny-top: 14%; --ny-left: 70%; --ny-dot-size: 7px; --ny-dot-color: #dfba58; --ny-duration: 3.5s; --ny-delay: 0.3s; }
+.ny-sparkle--5  { --ny-top: 22%; --ny-left: 90%; --ny-dot-size: 5px; --ny-dot-color: #38d9a9; --ny-duration: 4.1s; --ny-delay: 1.4s; }
+.ny-sparkle--6  { --ny-top: 38%; --ny-left: 6%;  --ny-dot-size: 6px; --ny-dot-color: #f6e3a1; --ny-duration: 3.4s; --ny-delay: 1.8s; }
+.ny-sparkle--7  { --ny-top: 40%; --ny-left: 94%; --ny-dot-size: 6px; --ny-dot-color: #dfba58; --ny-duration: 3.2s; --ny-delay: 0.9s; }
+.ny-sparkle--8  { --ny-top: 66%; --ny-left: 9%;  --ny-dot-size: 5px; --ny-dot-color: #c084fc; --ny-duration: 3.9s; --ny-delay: 0.4s; }
+.ny-sparkle--9  { --ny-top: 68%; --ny-left: 91%; --ny-dot-size: 6px; --ny-dot-color: #ffffff; --ny-duration: 3.6s; --ny-delay: 1.5s; }
+.ny-sparkle--10 { --ny-top: 86%; --ny-left: 24%; --ny-dot-size: 7px; --ny-dot-color: #dfba58; --ny-duration: 2.8s; --ny-delay: 0.7s; }
+.ny-sparkle--11 { --ny-top: 88%; --ny-left: 72%; --ny-dot-size: 5px; --ny-dot-color: #74c0fc; --ny-duration: 3.7s; --ny-delay: 1.2s; }
+.ny-sparkle--12 { --ny-top: 90%; --ny-left: 50%; --ny-dot-size: 6px; --ny-dot-color: #f6e3a1; --ny-duration: 3.3s; --ny-delay: 0.5s; }
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 640px) {
+  .ny-overlay {
+    padding: 1rem;
+  }
+
+  .ny-dialog {
+    padding: 2.55rem 1.55rem 1.95rem;
+    border-radius: 22px;
+  }
+
+  .ny-dialog-frame {
+    inset: 9px;
+    border-radius: 14px;
+  }
+
+  .ny-message {
+    font-size: 0.92rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .ny-cta-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ny-firework--3,
+  .ny-firework--4 {
+    display: none;
+  }
+
+  .ny-firework--1 { --fw-top: 12%; --fw-left: 16%; --fw-scale: 0.78; }
+  .ny-firework--2 { --fw-top: 12%; --fw-left: 84%; --fw-scale: 0.78; }
+  .ny-firework--5 { --fw-top: 86%; --fw-left: 18%; --fw-scale: 0.72; }
+  .ny-firework--6 { --fw-top: 86%; --fw-left: 82%; --fw-scale: 0.72; }
+
+  .ny-balloon {
+    width: calc(var(--ny-size, 62px) * 0.74);
+  }
+
+  .ny-balloon--4,
+  .ny-balloon--6,
+  .ny-balloon--12 {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .ny-dialog {
+    padding: 2.25rem 1.2rem 1.7rem;
+  }
+
+  .ny-close-btn {
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Respect Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ny-fireworks-layer,
+  .ny-confetti-layer,
+  .ny-balloons-layer,
+  .ny-sparkles-layer,
+  .ny-glitter-layer,
+  .ny-shimmer-rain-layer,
+  .ny-card-halo,
+  .ny-dialog-sheen {
+    display: none;
+  }
+
+  .ny-year {
+    animation: none;
+  }
+
+  .ny-overlay,
+  .ny-dialog,
+  .ny-close-btn,
+  .ny-cta-btn {
+    transition-duration: 0.01ms;
+  }
+}

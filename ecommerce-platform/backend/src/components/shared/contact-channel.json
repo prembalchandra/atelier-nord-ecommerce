@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_contact_channels",
+  "info": {
+    "displayName": "Contact Channel",
+    "icon": "phone"
+  },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "value": { "type": "text", "required": true },
+    "href": { "type": "string" },
+    "isVisible": { "type": "boolean", "default": true }
+  }
+}

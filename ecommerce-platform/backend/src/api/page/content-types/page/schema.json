@@ -37,6 +37,13 @@
       "repeatable": true,
       "component": "shared.brand-highlight"
     },
+    "contactCardTitle": { "type": "string" },
+    "contactChannels": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.contact-channel"
+    },
+    "contactFormTitle": { "type": "string" },
     "sections": {
       "type": "dynamiczone",
       "components": [
@@ -47,7 +54,8 @@
         "sections.promo-banner",
         "sections.testimonials",
         "sections.faq-list",
-        "sections.newsletter"
+        "sections.newsletter",
+        "sections.map-embed"
       ]
     },
     "bottomSections": {
@@ -60,7 +68,8 @@
         "sections.promo-banner",
         "sections.testimonials",
         "sections.faq-list",
-        "sections.newsletter"
+        "sections.newsletter",
+        "sections.map-embed"
       ]
     },
     "seo": {

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_map_embeds",
+  "info": {
+    "displayName": "Map Embed",
+    "icon": "pinMap"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "addressLabel": { "type": "string" },
+    "hoursLabel": { "type": "string" },
+    "mapEmbedUrl": { "type": "text", "required": true },
+    "directionsLabel": { "type": "string" },
+    "directionsUrl": { "type": "string" }
+  }
+}

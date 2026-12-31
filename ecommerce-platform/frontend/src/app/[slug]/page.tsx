@@ -67,29 +67,57 @@ export default async function CmsPage({
       {page.pageType === 'contact' ? (
         <section className="container contact-grid">
           <div className="contact-card">
-            <h2>Direct Channels</h2>
-            {settings?.contactEmail ? (
-              <div>
-                <span className="form-label">Email</span>
-                <p>{settings.contactEmail}</p>
-              </div>
-            ) : null}
-            {settings?.contactPhone ? (
-              <div>
-                <span className="form-label">Phone</span>
-                <p>{settings.contactPhone}</p>
-              </div>
-            ) : null}
-            {settings?.contactAddress ? (
-              <div>
-                <span className="form-label">Showroom</span>
-                <p>{settings.contactAddress}</p>
-              </div>
-            ) : null}
+            <h2>{page.contactCardTitle || 'Direct Channels'}</h2>
+            {Array.isArray(page.contactChannels) && page.contactChannels.length > 0 ? (
+              page.contactChannels
+                .filter((item) => item.isVisible !== false)
+                .map((item, idx) => {
+                  const isExternal =
+                    typeof item.href === 'string' && /^https?:\/\//i.test(item.href);
+                  return (
+                    <div key={`${item.label}-${idx}`} className="contact-channel-item">
+                      <span className="form-label">{item.label}</span>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="contact-channel-link"
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="contact-channel-value">{item.value}</p>
+                      )}
+                    </div>
+                  );
+                })
+            ) : (
+              <>
+                {settings?.contactEmail ? (
+                  <div className="contact-channel-item">
+                    <span className="form-label">Email</span>
+                    <p className="contact-channel-value">{settings.contactEmail}</p>
+                  </div>
+                ) : null}
+                {settings?.contactPhone ? (
+                  <div className="contact-channel-item">
+                    <span className="form-label">Phone</span>
+                    <p className="contact-channel-value">{settings.contactPhone}</p>
+                  </div>
+                ) : null}
+                {settings?.contactAddress ? (
+                  <div className="contact-channel-item">
+                    <span className="form-label">Showroom</span>
+                    <p className="contact-channel-value">{settings.contactAddress}</p>
+                  </div>
+                ) : null}
+              </>
+            )}
             <RichContent content={page.content} className="category-desc" />
           </div>
           <div className="checkout-section">
-            <h2 className="checkout-section-title">Send a Message</h2>
+            <h2 className="checkout-section-title">{page.contactFormTitle || 'Send a Message'}</h2>
             <ContactFormClient />
           </div>
         </section>

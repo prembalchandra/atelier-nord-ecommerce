@@ -273,6 +273,7 @@ export async function getCmsPageBySlug(slug: string): Promise<CmsPageData | null
     'populate[heroImage]': 'true',
     'populate[faqItems]': 'true',
     'populate[highlights]': 'true',
+    'populate[contactChannels]': 'true',
     'populate[seo][populate][ogImage]': 'true',
     'populate[sections][on][sections.split-content][populate][image]': 'true',
     'populate[sections][on][sections.split-content][populate][cta]': 'true',
@@ -285,6 +286,7 @@ export async function getCmsPageBySlug(slug: string): Promise<CmsPageData | null
     'populate[sections][on][sections.testimonials][populate]': '*',
     'populate[sections][on][sections.faq-list][populate][items]': 'true',
     'populate[sections][on][sections.newsletter][populate]': '*',
+    'populate[sections][on][sections.map-embed][populate]': '*',
     'populate[bottomSections][on][sections.split-content][populate][image]': 'true',
     'populate[bottomSections][on][sections.split-content][populate][cta]': 'true',
     'populate[bottomSections][on][sections.metrics-band][populate][items]': 'true',
@@ -296,6 +298,7 @@ export async function getCmsPageBySlug(slug: string): Promise<CmsPageData | null
     'populate[bottomSections][on][sections.testimonials][populate]': '*',
     'populate[bottomSections][on][sections.faq-list][populate][items]': 'true',
     'populate[bottomSections][on][sections.newsletter][populate]': '*',
+    'populate[bottomSections][on][sections.map-embed][populate]': '*',
   });
   const res = await strapiRequest<StrapiListResponse<CmsPageData>>(
     `/api/pages?${query.toString()}`,
