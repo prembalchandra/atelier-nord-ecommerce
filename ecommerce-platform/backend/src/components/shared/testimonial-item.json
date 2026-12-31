@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_testimonial_items",
+  "info": {
+    "displayName": "Testimonial Item",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "quote": { "type": "text", "required": true },
+    "authorName": { "type": "string", "required": true },
+    "authorRole": { "type": "string" },
+    "rating": { "type": "integer", "min": 1, "max": 5, "default": 5 },
+    "productRef": { "type": "string" },
+    "isVerified": { "type": "boolean", "default": true }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_testimonials",
+  "info": {
+    "displayName": "Testimonials Section",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.testimonial-item"
+    }
+  }
+}

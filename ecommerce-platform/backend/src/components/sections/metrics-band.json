@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_metrics_bands",
+  "info": {
+    "displayName": "Metrics Band",
+    "icon": "chartPie"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.metric-item"
+    }
+  }
+}

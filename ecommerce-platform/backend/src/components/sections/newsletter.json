@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_newsletters",
+  "info": {
+    "displayName": "Newsletter Section",
+    "icon": "mail"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "inputPlaceholder": { "type": "string", "required": true },
+    "submitLabel": { "type": "string", "required": true },
+    "successMessage": { "type": "string", "required": true },
+    "privacyNote": { "type": "string" }
+  }
+}

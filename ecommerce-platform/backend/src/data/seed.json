@@ -1,0 +1,643 @@
+{
+  "global": {
+    "siteName": "Atelier Nord",
+    "siteTagline": "Objects designed for quiet living",
+    "currencyCode": "USD",
+    "currencySymbol": "$",
+    "announcementEnabled": true,
+    "announcementText": "Complimentary express shipping on orders over $150 — Winter Edit now live",
+    "announcementHref": "/shop?sort=newest",
+    "freeShippingThreshold": 150,
+    "standardShippingFee": 12,
+    "expressShippingFee": 28,
+    "searchPlaceholder": "Search lamps, ceramics, audio, or ask AI…",
+    "aiWidgetLabel": "AI Stylist",
+    "aiWelcomeMessage": "Hi! I am the Atelier Nord smart assistant. Ask me for product recommendations, material specs, sizing advice, or order tracking help.",
+    "contactEmail": "concierge@ateliernord.example",
+    "contactPhone": "+1 (415) 555-0194",
+    "contactAddress": "420 Jackson Square, Suite 300, San Francisco, CA 94111",
+    "footerTagline": "Architectural homeware, acoustic objects, and daily essentials crafted in small batches with natural materials.",
+    "copyrightText": "© 2026 Atelier Nord Studio. All rights reserved.",
+    "headerNav": [
+      { "label": "Shop", "href": "/shop", "isExternal": false, "isVisible": true },
+      { "label": "Lighting", "href": "/category/lighting", "isExternal": false, "isVisible": true },
+      { "label": "Ceramics", "href": "/category/ceramics", "isExternal": false, "isVisible": true },
+      { "label": "Audio", "href": "/category/audio", "isExternal": false, "isVisible": true },
+      { "label": "Workspace", "href": "/category/workspace", "isExternal": false, "isVisible": true },
+      { "label": "Journal", "href": "/blog", "isExternal": false, "isVisible": true },
+      { "label": "About", "href": "/about", "isExternal": false, "isVisible": true }
+    ],
+    "footerColumns": [
+      {
+        "heading": "Collections",
+        "isVisible": true,
+        "links": [
+          { "label": "All Products", "href": "/shop", "isExternal": false, "isVisible": true },
+          { "label": "Lighting", "href": "/category/lighting", "isExternal": false, "isVisible": true },
+          { "label": "Ceramics & Table", "href": "/category/ceramics", "isExternal": false, "isVisible": true },
+          { "label": "Audio Objects", "href": "/category/audio", "isExternal": false, "isVisible": true },
+          { "label": "Workspace", "href": "/category/workspace", "isExternal": false, "isVisible": true }
+        ]
+      },
+      {
+        "heading": "Customer Care",
+        "isVisible": true,
+        "links": [
+          { "label": "Contact Concierge", "href": "/contact", "isExternal": false, "isVisible": true },
+          { "label": "Track an Order", "href": "/order", "isExternal": false, "isVisible": true },
+          { "label": "Shipping Policy", "href": "/shipping-policy", "isExternal": false, "isVisible": true },
+          { "label": "Returns & Refunds", "href": "/return-policy", "isExternal": false, "isVisible": true },
+          { "label": "FAQ", "href": "/faq", "isExternal": false, "isVisible": true }
+        ]
+      },
+      {
+        "heading": "Studio",
+        "isVisible": true,
+        "links": [
+          { "label": "About Us", "href": "/about", "isExternal": false, "isVisible": true },
+          { "label": "Journal / Blog", "href": "/blog", "isExternal": false, "isVisible": true },
+          { "label": "Privacy Policy", "href": "/privacy-policy", "isExternal": false, "isVisible": true },
+          { "label": "Terms & Conditions", "href": "/terms", "isExternal": false, "isVisible": true },
+          { "label": "My Account", "href": "/account", "isExternal": false, "isVisible": true },
+          { "label": "Wishlist", "href": "/wishlist", "isExternal": false, "isVisible": true }
+        ]
+      }
+    ],
+    "brandHighlights": [
+      { "title": "Insured Global Shipping", "description": "Free carbon-neutral delivery on orders over $150.", "iconKey": "shipping" },
+      { "title": "5-Year Studio Warranty", "description": "Every mechanical and acoustic object is built to last.", "iconKey": "warranty" },
+      { "title": "30-Day Home Trial", "description": "Easy complimentary returns within thirty days.", "iconKey": "returns" },
+      { "title": "Natural Materials", "description": "Anodized aluminum, solid oak, and matte stoneware.", "iconKey": "craft" }
+    ],
+    "defaultSeo": {
+      "metaTitle": "Atelier Nord — Modern Design Objects & Homeware",
+      "metaDescription": "Discover minimalist lighting, handcrafted ceramics, precision audio, and architectural workspace essentials."
+    }
+  },
+  "categories": [
+    {
+      "name": "Lighting",
+      "slug": "lighting",
+      "description": "Sculptural task lamps and diffused ambient luminaires machined in brushed aluminum and opal glass.",
+      "imageUrl": "/images/cat-lighting.webp",
+      "imageAlt": "Minimalist brushed aluminum desk lamp on a warm stone surface",
+      "displayOrder": 1,
+      "isVisible": true
+    },
+    {
+      "name": "Ceramics",
+      "slug": "ceramics",
+      "description": "Wheel-thrown matte stoneware carafes, vessels, and dining sets glazed in muted mineral tones.",
+      "imageUrl": "/images/cat-ceramics.webp",
+      "imageAlt": "Minimalist matte white ceramic vessels arranged on a neutral plinth",
+      "displayOrder": 2,
+      "isVisible": true
+    },
+    {
+      "name": "Audio",
+      "slug": "audio",
+      "description": "Reference-grade wireless speakers and studio headphones shaped with acoustic fabric and solid metal.",
+      "imageUrl": "/images/cat-audio.webp",
+      "imageAlt": "Minimalist wireless home speaker with matte metal finish",
+      "displayOrder": 3,
+      "isVisible": true
+    },
+    {
+      "name": "Workspace",
+      "slug": "workspace",
+      "description": "Tactile desk organizers, solid walnut trays, and architectural accessories for focused work.",
+      "imageUrl": "/images/cat-workspace.webp",
+      "imageAlt": "Clean modern desk accessories in matte slate and oak wood",
+      "displayOrder": 4,
+      "isVisible": true
+    }
+  ],
+  "products": [
+    {
+      "title": "Solis Table Lamp",
+      "slug": "solis-table-lamp",
+      "sku": "AN-LGT-001",
+      "brand": "Atelier Nord",
+      "categorySlug": "lighting",
+      "shortDescription": "Cordless dimmable table lamp in anodized aluminum with a mouth-blown opal glass diffuser.",
+      "description": "Machined from a single billet of recycled aluminum, the Solis Table Lamp brings warm 2700K illumination anywhere without cluttering cords. A tactile rotary dimmer transitions smoothly from ambient candlelight to crisp reading brightness, lasting up to 48 hours per USB-C charge.",
+      "price": 240,
+      "discountPrice": 198,
+      "stockQuantity": 14,
+      "rating": 4.9,
+      "reviewCount": 42,
+      "imageUrls": ["/images/prod-lamp.webp", "/images/cat-lighting.webp"],
+      "badge": "Flash Sale",
+      "isFeatured": true,
+      "isBestseller": true,
+      "isNew": false,
+      "isFlashSale": true,
+      "isVisible": true,
+      "semanticTags": ["warm lighting", "cordless desk lamp", "reading light", "bedroom nightstand", "aluminum", "minimalist"],
+      "variants": [
+        { "sku": "AN-LGT-001-SLV", "label": "Brushed Silver", "colorName": "Brushed Silver", "colorHex": "#CBD0D6", "size": "Standard", "priceDelta": 0, "stockQuantity": 8 },
+        { "sku": "AN-LGT-001-OBS", "label": "Anodized Charcoal", "colorName": "Charcoal", "colorHex": "#1F2937", "size": "Standard", "priceDelta": 15, "stockQuantity": 6 }
+      ],
+      "specifications": [
+        { "key": "Dimensions", "value": "140 mm × 295 mm", "group": "Physical" },
+        { "key": "Material", "value": "Recycled 6061 Aluminum & Opal Glass", "group": "Physical" },
+        { "key": "Color Temperature", "value": "2700K Warm White (CRI 95+)", "group": "Lighting" },
+        { "key": "Battery Life", "value": "Up to 48 hours (USB-C)", "group": "Power" }
+      ]
+    },
+    {
+      "title": "Kova Ceramic Carafe Set",
+      "slug": "kova-ceramic-carafe-set",
+      "sku": "AN-CER-002",
+      "brand": "Kova Kiln",
+      "categorySlug": "ceramics",
+      "shortDescription": "Hand-thrown matte stoneware pitcher paired with two stackable tumblers.",
+      "description": "Fired at 1280°C for lasting durability, the Kova Carafe Set showcases subtle mineral speckling beneath a silky matte glaze. Balanced spouts pour cleanly at the breakfast table or bedside.",
+      "price": 95,
+      "discountPrice": null,
+      "stockQuantity": 23,
+      "rating": 4.8,
+      "reviewCount": 29,
+      "imageUrls": ["/images/prod-carafe.webp", "/images/cat-ceramics.webp"],
+      "badge": "Best Seller",
+      "isFeatured": true,
+      "isBestseller": true,
+      "isNew": false,
+      "isFlashSale": false,
+      "isVisible": true,
+      "semanticTags": ["stoneware", "pitcher", "water carafe", "dining table", "gift idea", "handmade ceramic"],
+      "variants": [
+        { "sku": "AN-CER-002-CHK", "label": "Chalk Matte", "colorName": "Chalk", "colorHex": "#F3F2EE", "size": "1.1 L", "priceDelta": 0, "stockQuantity": 15 },
+        { "sku": "AN-CER-002-SLT", "label": "Storm Slate", "colorName": "Slate", "colorHex": "#4B5563", "size": "1.1 L", "priceDelta": 0, "stockQuantity": 8 }
+      ],
+      "specifications": [
+        { "key": "Capacity", "value": "1.1 L Carafe + 2 × 280 ml Tumblers", "group": "Physical" },
+        { "key": "Material", "value": "High-fire Matte Stoneware", "group": "Physical" },
+        { "key": "Care", "value": "Dishwasher & microwave safe", "group": "Care" }
+      ]
+    },
+    {
+      "title": "Aural One Wireless Speaker",
+      "slug": "aural-one-wireless-speaker",
+      "sku": "AN-AUD-003",
+      "brand": "Aural Lab",
+      "categorySlug": "audio",
+      "shortDescription": "Room-filling Hi-Fi wireless speaker clad in acoustic wool and chamfered steel.",
+      "description": "Engineered for natural vocal clarity and tight architectural bass, Aural One pairs effortlessly over Wi-Fi, AirPlay 2, and Bluetooth 5.3. Its timeless silhouette blends quietly into bookshelves and credenzas.",
+      "price": 460,
+      "discountPrice": 389,
+      "stockQuantity": 7,
+      "rating": 4.9,
+      "reviewCount": 64,
+      "imageUrls": ["/images/prod-speaker.webp", "/images/cat-audio.webp"],
+      "badge": "Flash Sale",
+      "isFeatured": true,
+      "isBestseller": true,
+      "isNew": true,
+      "isFlashSale": true,
+      "isVisible": true,
+      "semanticTags": ["bluetooth speaker", "hifi audio", "living room sound", "wireless music", "airplay"],
+      "variants": [
+        { "sku": "AN-AUD-003-FOG", "label": "Warm Fog", "colorName": "Fog", "colorHex": "#C8C6BE", "size": "Standard", "priceDelta": 0, "stockQuantity": 4 },
+        { "sku": "AN-AUD-003-NVY", "label": "Deep Slate", "colorName": "Slate Indigo", "colorHex": "#1E3A5F", "size": "Standard", "priceDelta": 20, "stockQuantity": 3 }
+      ],
+      "specifications": [
+        { "key": "Output Power", "value": "120W Class-D Bi-Amplified", "group": "Audio" },
+        { "key": "Connectivity", "value": "Wi-Fi 6, AirPlay 2, Bluetooth 5.3, AUX", "group": "Audio" },
+        { "key": "Dimensions", "value": "280 × 175 × 140 mm", "group": "Physical" },
+        { "key": "Weight", "value": "3.4 kg", "group": "Physical" }
+      ]
+    },
+    {
+      "title": "Mono Studio Headphones",
+      "slug": "mono-studio-headphones",
+      "sku": "AN-AUD-004",
+      "brand": "Aural Lab",
+      "categorySlug": "audio",
+      "shortDescription": "Over-ear active noise cancelling headphones with lambskin cushions and 40h playback.",
+      "description": "Balanced for long studio sessions and quiet travel, Mono pairs custom 45mm titanium drivers with adaptive noise cancellation and a precision stainless-steel headband.",
+      "price": 340,
+      "discountPrice": 289,
+      "stockQuantity": 11,
+      "rating": 4.8,
+      "reviewCount": 38,
+      "imageUrls": ["/images/prod-headphones.webp", "/images/cat-audio.webp"],
+      "badge": "Flash Sale",
+      "isFeatured": true,
+      "isBestseller": false,
+      "isNew": true,
+      "isFlashSale": true,
+      "isVisible": true,
+      "semanticTags": ["headphones", "noise cancelling", "travel audio", "over ear", "focus work"],
+      "variants": [
+        { "sku": "AN-AUD-004-BLK", "label": "Graphite", "colorName": "Graphite", "colorHex": "#1F2329", "size": "Adjustable", "priceDelta": 0, "stockQuantity": 7 },
+        { "sku": "AN-AUD-004-SND", "label": "Sandstone", "colorName": "Sandstone", "colorHex": "#D6CFC4", "size": "Adjustable", "priceDelta": 0, "stockQuantity": 4 }
+      ],
+      "specifications": [
+        { "key": "Driver Size", "value": "45 mm Titanium Dynamic", "group": "Audio" },
+        { "key": "Battery Life", "value": "40 hours (ANC On)", "group": "Power" },
+        { "key": "Weight", "value": "268 g", "group": "Physical" }
+      ]
+    },
+    {
+      "title": "Vesper Desk Tray",
+      "slug": "vesper-desk-tray",
+      "sku": "AN-WRK-005",
+      "brand": "Atelier Nord",
+      "categorySlug": "workspace",
+      "shortDescription": "CNC-milled solid white oak and merino wool catchall tray for daily essentials.",
+      "description": "Organize keys, pens, watches, and wireless earbuds inside a crisp geometric frame lined with sound-dampening charcoal wool felt.",
+      "price": 78,
+      "discountPrice": null,
+      "stockQuantity": 34,
+      "rating": 4.7,
+      "reviewCount": 19,
+      "imageUrls": ["/images/prod-tray.webp", "/images/cat-workspace.webp"],
+      "badge": "New",
+      "isFeatured": true,
+      "isBestseller": false,
+      "isNew": true,
+      "isFlashSale": false,
+      "isVisible": true,
+      "semanticTags": ["desk organizer", "oak wood tray", "office accessory", "minimalist workspace", "gift"],
+      "variants": [
+        { "sku": "AN-WRK-005-OAK", "label": "Natural Oak", "colorName": "Oak", "colorHex": "#C7AE8A", "size": "Medium", "priceDelta": 0, "stockQuantity": 22 },
+        { "sku": "AN-WRK-005-WLN", "label": "Smoked Walnut", "colorName": "Walnut", "colorHex": "#5C4738", "size": "Large", "priceDelta": 18, "stockQuantity": 12 }
+      ],
+      "specifications": [
+        { "key": "Dimensions", "value": "260 × 180 × 24 mm", "group": "Physical" },
+        { "key": "Material", "value": "FSC Solid Oak & Merino Wool", "group": "Physical" }
+      ]
+    },
+    {
+      "title": "Luma Linear Desk Bar",
+      "slug": "luma-linear-desk-bar",
+      "sku": "AN-LGT-006",
+      "brand": "Atelier Nord",
+      "categorySlug": "lighting",
+      "shortDescription": "Ultra-slim architectural task light with glare-free asymmetric optics.",
+      "description": "Designed to illuminate wide workspaces evenly without reflecting on displays. Features stepless brightness and color temperature memory from 2700K to 5000K.",
+      "price": 185,
+      "discountPrice": 159,
+      "stockQuantity": 9,
+      "rating": 4.9,
+      "reviewCount": 51,
+      "imageUrls": ["/images/cat-lighting.webp", "/images/prod-lamp.webp"],
+      "badge": "Limited",
+      "isFeatured": true,
+      "isBestseller": true,
+      "isNew": false,
+      "isFlashSale": true,
+      "isVisible": true,
+      "semanticTags": ["desk light", "monitor lighting", "study lamp", "eye care", "office setup"],
+      "variants": [
+        { "sku": "AN-LGT-006-BLK", "label": "Matte Black", "colorName": "Black", "colorHex": "#111827", "size": "50 cm", "priceDelta": 0, "stockQuantity": 9 }
+      ],
+      "specifications": [
+        { "key": "Length", "value": "500 mm", "group": "Physical" },
+        { "key": "Brightness", "value": "680 lm Asymmetric Beam", "group": "Lighting" },
+        { "key": "Color Temp", "value": "2700K – 5000K Adjustable", "group": "Lighting" }
+      ]
+    },
+    {
+      "title": "Sora Espresso Cups (Set of 2)",
+      "slug": "sora-espresso-cups",
+      "sku": "AN-CER-007",
+      "brand": "Kova Kiln",
+      "categorySlug": "ceramics",
+      "shortDescription": "Double-walled porcelain espresso vessels with tactile unglazed bases.",
+      "description": "Engineered to retain warmth while remaining comfortable to hold. The inward-tapering rim concentrates espresso aromatics effortlessly.",
+      "price": 48,
+      "discountPrice": null,
+      "stockQuantity": 41,
+      "rating": 4.8,
+      "reviewCount": 33,
+      "imageUrls": ["/images/cat-ceramics.webp", "/images/prod-carafe.webp"],
+      "badge": null,
+      "isFeatured": false,
+      "isBestseller": true,
+      "isNew": false,
+      "isFlashSale": false,
+      "isVisible": true,
+      "semanticTags": ["coffee cup", "espresso", "ceramic mug", "kitchenware", "gift under 50"],
+      "variants": [
+        { "sku": "AN-CER-007-STN", "label": "Raw Stone", "colorName": "Stone", "colorHex": "#E6E3DC", "size": "90 ml", "priceDelta": 0, "stockQuantity": 41 }
+      ],
+      "specifications": [
+        { "key": "Volume", "value": "90 ml each", "group": "Physical" },
+        { "key": "Set Includes", "value": "2 Espresso Cups", "group": "Physical" }
+      ]
+    },
+    {
+      "title": "Forma Modular Pen Stand",
+      "slug": "forma-modular-pen-stand",
+      "sku": "AN-WRK-008",
+      "brand": "Atelier Nord",
+      "categorySlug": "workspace",
+      "shortDescription": "Weighted anodized steel cylinder with magnetic insert divider.",
+      "description": "Machined to anchor your workspace with satisfying heft. The removable magnetic divider adapts cleanly between fountain pens, styluses, and small desk tools.",
+      "price": 62,
+      "discountPrice": null,
+      "stockQuantity": 19,
+      "rating": 4.7,
+      "reviewCount": 14,
+      "imageUrls": ["/images/cat-workspace.webp", "/images/prod-tray.webp"],
+      "badge": "New",
+      "isFeatured": false,
+      "isBestseller": false,
+      "isNew": true,
+      "isFlashSale": false,
+      "isVisible": true,
+      "semanticTags": ["pen holder", "desk cup", "aluminum organizer", "stationery", "modern office"],
+      "variants": [
+        { "sku": "AN-WRK-008-NVY", "label": "Slate Indigo", "colorName": "Slate Indigo", "colorHex": "#1E3A5F", "size": "Standard", "priceDelta": 0, "stockQuantity": 19 }
+      ],
+      "specifications": [
+        { "key": "Weight", "value": "410 g", "group": "Physical" },
+        { "key": "Finish", "value": "Bead-blasted Anodized Aluminum", "group": "Physical" }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "productSlug": "solis-table-lamp",
+      "authorName": "Elena Rostova",
+      "rating": 5,
+      "title": "Warmest bedside light I have owned",
+      "comment": "The rotary dimmer has a genuinely solid mechanical feel and the opal glass softens the glow beautifully.",
+      "verifiedPurchase": true
+    },
+    {
+      "productSlug": "solis-table-lamp",
+      "authorName": "Marcus Lin",
+      "rating": 5,
+      "title": "No cables, lasts all week",
+      "comment": "We keep one on the dining console and bring it outside on summer evenings. Battery life is phenomenal.",
+      "verifiedPurchase": true
+    },
+    {
+      "productSlug": "aural-one-wireless-speaker",
+      "authorName": "Priya Nair",
+      "rating": 5,
+      "title": "Studio clarity in a living room object",
+      "comment": "Vocals sound remarkably natural at low volume and it looks more like sculpture than electronics.",
+      "verifiedPurchase": true
+    }
+  ],
+  "coupons": [
+    {
+      "code": "NORD10",
+      "description": "10% off orders over $100",
+      "discountType": "percentage",
+      "value": 10,
+      "minOrderAmount": 100,
+      "usageLimit": 500,
+      "usedCount": 24,
+      "isActive": true
+    },
+    {
+      "code": "WELCOME25",
+      "description": "$25 off orders over $180",
+      "discountType": "flat",
+      "value": 25,
+      "minOrderAmount": 180,
+      "usageLimit": 200,
+      "usedCount": 12,
+      "isActive": true
+    }
+  ],
+  "homePage": {
+    "title": "Atelier Nord — Modern Design Objects",
+    "seo": {
+      "metaTitle": "Atelier Nord — Minimalist Lighting, Ceramics, Audio & Workspace",
+      "metaDescription": "Shop architectural homeware and precision everyday objects designed for calm, modern spaces."
+    },
+    "sections": [
+      {
+        "__component": "sections.hero-banner",
+        "isVisible": true,
+        "eyebrow": "Winter Collection 2026",
+        "headline": "Quiet objects crafted for modern living.",
+        "subheadline": "Architectural lighting, tactile stoneware, and reference acoustic hardware — engineered in small batches with honest materials.",
+        "imageAlt": "Minimalist studio living scene featuring a brushed aluminum lamp and matte ceramic vessel on stone",
+        "alignment": "left",
+        "primaryCta": { "label": "Explore Collection", "href": "/shop", "variant": "primary", "isExternal": false },
+        "secondaryCta": { "label": "Shop Flash Sale", "href": "#flash-sale", "variant": "outline", "isExternal": false }
+      },
+      {
+        "__component": "sections.category-grid",
+        "isVisible": true,
+        "eyebrow": "Curated Departments",
+        "title": "Shop by category",
+        "subtitle": "Four focused disciplines uniting form, tactility, and enduring utility.",
+        "maxItems": 4,
+        "cta": { "label": "View All Departments", "href": "/shop", "variant": "ghost", "isExternal": false }
+      },
+      {
+        "__component": "sections.product-carousel",
+        "isVisible": true,
+        "eyebrow": "Studio Favorites",
+        "title": "Trending editions",
+        "subtitle": "Our most-collected pieces with real-time studio inventory availability.",
+        "filterMode": "featured",
+        "maxItems": 4,
+        "cta": { "label": "Shop All Products", "href": "/shop", "variant": "outline", "isExternal": false }
+      },
+      {
+        "__component": "sections.flash-sale",
+        "isVisible": true,
+        "badgeLabel": "Live Studio Event",
+        "title": "Limited archive release",
+        "subtitle": "Selected lighting and acoustic icons with real-time WebSocket stock sync. Prices revert when the timer ends.",
+        "endsAt": "2027-01-05T23:59:59.000Z",
+        "liveViewersLabel": "people viewing now",
+        "cta": { "label": "See All Offers", "href": "/shop?filter=sale", "variant": "primary", "isExternal": false }
+      },
+      {
+        "__component": "sections.promo-banner",
+        "isVisible": true,
+        "eyebrow": "Material Philosophy",
+        "title": "Built to be repaired, never replaced.",
+        "description": "Every Atelier Nord product ships in molded pulp packaging, carries a 5-year studio warranty, and uses replaceable modular components machined from recycled aluminum and kiln-fired stoneware.",
+        "imageAlt": "Detail of architectural matte stoneware and brushed metal craft objects",
+        "layout": "split-right",
+        "tone": "stone",
+        "cta": { "label": "Read Our Story", "href": "/about", "variant": "primary", "isExternal": false },
+        "highlights": [
+          { "title": "Recycled Metals", "description": "85% post-industrial aluminum chassis.", "iconKey": "eco" },
+          { "title": "Modular Parts", "description": "Replaceable batteries and glass shades.", "iconKey": "warranty" }
+        ]
+      },
+      {
+        "__component": "sections.testimonials",
+        "isVisible": true,
+        "eyebrow": "Verified Collectors",
+        "title": "Trusted by architects & homes",
+        "subtitle": "Notes from studios and households living with our objects every day.",
+        "items": [
+          {
+            "quote": "Every proportion feels intentional. The Solis Lamp completely transformed the atmosphere of our reading nook.",
+            "authorName": "Elena Rostova",
+            "authorRole": "Interior Architect, Copenhagen",
+            "rating": 5,
+            "productRef": "Solis Table Lamp",
+            "isVerified": true
+          },
+          {
+            "quote": "Fastest shipping I have experienced and live order tracking updated to the exact minute our Aural One arrived.",
+            "authorName": "David Okafor",
+            "authorRole": "Sound Designer, London",
+            "rating": 5,
+            "productRef": "Aural One Wireless Speaker",
+            "isVerified": true
+          },
+          {
+            "quote": "The matte glaze on the Kova carafe feels extraordinary in hand. Zero drips, timeless silhouette.",
+            "authorName": "Sora Takahashi",
+            "authorRole": "Ceramic Collector, Kyoto",
+            "rating": 5,
+            "productRef": "Kova Ceramic Carafe Set",
+            "isVerified": true
+          }
+        ]
+      },
+      {
+        "__component": "sections.newsletter",
+        "isVisible": true,
+        "eyebrow": "Private Dispatch",
+        "title": "Receive quiet releases first",
+        "description": "Occasional notes on new studio editions, archive restocks, and private member invitations. No clutter.",
+        "inputPlaceholder": "Enter your email address",
+        "submitLabel": "Subscribe",
+        "successMessage": "Thank you for subscribing to the Atelier Nord dispatch.",
+        "privacyNote": "We respect your inbox. Unsubscribe anytime."
+      }
+    ]
+  },
+  "pages": [
+    {
+      "title": "About Atelier Nord",
+      "slug": "about",
+      "eyebrow": "Our Studio",
+      "summary": "Founded to bring architectural calm into everyday objects — balancing precision engineering with warm tactile craft.",
+      "content": "We partner directly with small-batch foundries, ceramic kilns, and acoustic engineers across Scandinavia, Japan, and California. Every edition is tested in real homes for months before entering our permanent collection.\n\nOur digital storefront runs on the same philosophy: uncluttered spaces, honest specifications, live inventory transparency, and immediate support when you need guidance.",
+      "pageType": "standard",
+      "lastUpdatedLabel": "Updated December 2026",
+      "highlights": [
+        { "title": "Small-Batch Craft", "description": "Numbered seasonal releases with minimal waste.", "iconKey": "craft" },
+        { "title": "Carbon Neutral", "description": "100% offset shipping & plastic-free packaging.", "iconKey": "eco" },
+        { "title": "Direct Pricing", "description": "No retail markups — direct from our studio.", "iconKey": "warranty" }
+      ]
+    },
+    {
+      "title": "Contact Concierge",
+      "slug": "contact",
+      "eyebrow": "Client Services",
+      "summary": "Questions about sizing, trade orders, finishes, or an existing shipment? Our studio team responds within one business day.",
+      "content": "Studio Hours: Monday – Friday, 9:00 AM – 6:00 PM PST.\nFor immediate assistance with product recommendations or live order status, use the AI Smart Assistant in the bottom corner.",
+      "pageType": "contact",
+      "lastUpdatedLabel": "Response within 24 hours"
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "slug": "faq",
+      "eyebrow": "Help Center",
+      "summary": "Clear answers on shipping, warranties, returns, and live inventory updates.",
+      "content": "Browse common topics below or ask our AI assistant for instant guidance.",
+      "pageType": "faq",
+      "lastUpdatedLabel": "Updated December 2026",
+      "faqItems": [
+        { "question": "How fast does my order ship?", "answer": "In-stock orders placed before 2 PM PST dispatch the same business day. Standard shipping takes 3–5 business days; express shipping arrives in 1–2 business days.", "category": "Shipping" },
+        { "question": "How does live stock tracking work?", "answer": "Our product pages and cart connect via WebSockets directly to our warehouse inventory so stock counts reflect changes in real time.", "category": "Inventory" },
+        { "question": "What is your return policy?", "answer": "Unopened or gently tried items may be returned within 30 days of delivery for a full refund with a complimentary return label.", "category": "Returns" },
+        { "question": "Do your lamps and speakers include a warranty?", "answer": "Yes. Every lighting and acoustic object carries our 5-year studio warranty covering electronics, batteries, and structural hardware.", "category": "Warranty" }
+      ]
+    },
+    {
+      "title": "Privacy Policy",
+      "slug": "privacy-policy",
+      "eyebrow": "Legal",
+      "summary": "How Atelier Nord collects, protects, and uses your personal information.",
+      "content": "We collect only the information required to process orders, provide live order tracking, and personalize shopping assistance you explicitly request. We never sell or rent customer data to third parties.\n\nYou may request export or deletion of your account data at any time through our concierge team.",
+      "pageType": "policy",
+      "lastUpdatedLabel": "Effective December 1, 2026"
+    },
+    {
+      "title": "Terms & Conditions",
+      "slug": "terms",
+      "eyebrow": "Legal",
+      "summary": "Terms governing purchases, warranties, pricing, and use of our digital storefront.",
+      "content": "All prices are listed in USD unless otherwise specified. Inventory availability is synchronized in real time via WebSocket; orders are confirmed upon payment authorization.\n\nAtelier Nord reserves the right to cancel orders in the rare event of pricing errors or stock depletion.",
+      "pageType": "policy",
+      "lastUpdatedLabel": "Effective December 1, 2026"
+    },
+    {
+      "title": "Return & Refund Policy",
+      "slug": "return-policy",
+      "eyebrow": "Policies",
+      "summary": "30-day complimentary home trial on every studio edition.",
+      "content": "If an object does not fit your space, initiate a return within 30 days of delivery from your Account dashboard. Refunds are issued to your original payment method within 3–5 business days after inspection.",
+      "pageType": "policy",
+      "lastUpdatedLabel": "Effective December 1, 2026"
+    },
+    {
+      "title": "Shipping Policy",
+      "slug": "shipping-policy",
+      "eyebrow": "Policies",
+      "summary": "Carbon-neutral insured delivery with real-time milestone updates.",
+      "content": "Orders over $150 qualify for complimentary express shipping. Every parcel ships with full transit insurance and updates your Order Tracking page automatically over WebSockets as it progresses from Confirmed to Delivered.",
+      "pageType": "policy",
+      "lastUpdatedLabel": "Effective December 1, 2026"
+    }
+  ],
+  "blogPosts": [
+    {
+      "title": "Lighting Quiet Rooms: Balancing Warmth, Shadow, and Architecture",
+      "slug": "lighting-quiet-rooms",
+      "eyebrow": "Interior Notes",
+      "category": "Lighting",
+      "excerpt": "How layered 2700K illumination and matte opal diffusers replace harsh overhead glare with architectural calm.",
+      "content": "Great residential lighting rarely calls attention to itself. Instead of flooding an entire room from a single ceiling fixture, consider building three distinct pools of warm 2700K light across eye level and tabletop surfaces.\n\nOur Solis Table Lamp was machined around this principle: recycled anodized aluminum absorbs stray reflections while mouth-blown opal glass softens every edge into a quiet golden halo.\n\nPair cordless task lighting with deep navy textiles and honed travertine to create evening spaces that naturally invite rest and long conversation.",
+      "coverImageUrl": "/images/blog-lighting.webp",
+      "coverImageAlt": "Brushed brass and opal glass desk lamp illuminating a travertine table next to a midnight navy armchair",
+      "authorName": "Clara Lindqvist",
+      "authorRole": "Creative Director",
+      "readTime": "5 min read",
+      "publishedDate": "2026-12-18",
+      "isFeatured": true,
+      "isVisible": true
+    },
+    {
+      "title": "Inside the Kiln: Why Matte Stoneware Ages Better Than Gloss",
+      "slug": "inside-the-kiln-matte-stoneware",
+      "eyebrow": "Craft & Material",
+      "category": "Ceramics",
+      "excerpt": "A closer look at high-fire mineral speckling, tactile unglazed bases, and small-batch ceramic rituals.",
+      "content": "Fired at 1280°C for over fourteen hours, matte stoneware develops a subtle velvet tactility that glossy industrial glazes cannot replicate. Natural iron flecks surface organically through the pale ivory clay body, making every carafe and tumbler quietly unique.\n\nBecause matte surfaces catch morning side-light softly rather than throwing sharp reflections, a single stoneware pitcher grounds an entire dining table—especially alongside deep navy linen and brushed gold flatware.\n\nHand-washing is optional; our high-fire Kova series resists daily thermal shock while staying dishwasher and microwave safe for decades of use.",
+      "coverImageUrl": "/images/blog-ceramics.webp",
+      "coverImageAlt": "Wheel-thrown matte ivory stoneware vessels beside gold-rimmed bowls and navy linen",
+      "authorName": "Kenji Takahashi",
+      "authorRole": "Head of Material Craft",
+      "readTime": "4 min read",
+      "publishedDate": "2026-12-10",
+      "isFeatured": false,
+      "isVisible": true
+    },
+    {
+      "title": "Designing Sound Objects That Disappear Into the Living Room",
+      "slug": "designing-sound-objects",
+      "eyebrow": "Acoustic Design",
+      "category": "Audio",
+      "excerpt": "Why acoustic wool, solid chamfered steel, and restrained controls outlast plastic consumer electronics.",
+      "content": "Most speakers are styled to shout from across the room with glossy black plastic and blinking status LEDs. At Atelier Nord, we treat acoustic hardware with the same restraint as fine cabinetry or architectural lighting.\n\nWoven wool textiles transmit high frequencies cleanly while softening the visual weight of a rectangular enclosure. Beneath the fabric sits a rigid aluminum chassis tuned to eliminate cabinet resonance at low evening listening volumes.\n\nWhether mounted above a pale oak credenza or resting beside collected ceramics, an audio object should feel calm even when turned off.",
+      "coverImageUrl": "/images/blog-audio.webp",
+      "coverImageAlt": "Sculptural acoustic wool wireless speaker on a clean minimalist plinth",
+      "authorName": "Henrik Solberg",
+      "authorRole": "Lead Acoustic Engineer",
+      "readTime": "6 min read",
+      "publishedDate": "2026-12-02",
+      "isFeatured": false,
+      "isVisible": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page",
+    "description": "Dynamic Zone homepage sections with Add/Edit/Delete/Hide controls"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero-banner",
+        "sections.category-grid",
+        "sections.product-carousel",
+        "sections.flash-sale",
+        "sections.promo-banner",
+        "sections.testimonials",
+        "sections.newsletter"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

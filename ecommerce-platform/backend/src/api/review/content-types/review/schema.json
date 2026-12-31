@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "reviews",
+  "info": {
+    "singularName": "review",
+    "pluralName": "reviews",
+    "displayName": "Review",
+    "description": "Verified customer product ratings and reviews"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "authorName": { "type": "string", "required": true },
+    "authorEmail": { "type": "email" },
+    "rating": { "type": "integer", "required": true, "min": 1, "max": 5 },
+    "title": { "type": "string" },
+    "comment": { "type": "text", "required": true },
+    "verifiedPurchase": { "type": "boolean", "default": true },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "reviews"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

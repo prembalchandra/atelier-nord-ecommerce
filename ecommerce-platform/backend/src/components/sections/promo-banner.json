@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_sections_promo_banners",
+  "info": {
+    "displayName": "Promo Banner",
+    "icon": "sparkle"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlt": { "type": "string" },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["split-left", "split-right", "full-width"],
+      "default": "split-right"
+    },
+    "tone": {
+      "type": "enumeration",
+      "enum": ["light", "stone", "accent"],
+      "default": "stone"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    },
+    "highlights": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.brand-highlight"
+    }
+  }
+}

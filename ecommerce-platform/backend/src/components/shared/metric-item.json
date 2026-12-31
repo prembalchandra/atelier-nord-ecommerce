@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_metric_items",
+  "info": {
+    "displayName": "Metric Item",
+    "icon": "chartBubble"
+  },
+  "options": {},
+  "attributes": {
+    "value": { "type": "string", "required": true },
+    "label": { "type": "string", "required": true }
+  }
+}

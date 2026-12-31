@@ -1,0 +1,95 @@
+:root {
+  /* 3-Color Luxury Brand Palette (matched to Atelier Nord logo) */
+  --color-navy: #0a2240;
+  --color-navy-deep: #06162b;
+  --color-navy-soft: #eef2f7;
+
+  --color-gold: #c59b38;
+  --color-gold-hover: #a67f24;
+  --color-gold-light: #dfba58;
+  --color-gold-soft: #faf3e0;
+
+  /* Neutrals — crisp white & warm ivory */
+  --color-bg: #ffffff;
+  --color-surface: #f8f7f3;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #f0ede4;
+  --color-border: #e7e2d5;
+  --color-border-strong: #cfc5ad;
+
+  --color-ink: #0a2240;
+  --color-ink-secondary: #3d4b5e;
+  --color-ink-muted: #5c6675;
+  --color-ink-inverse: #ffffff;
+
+  /* Brand accent aliases */
+  --color-accent: #c59b38;
+  --color-accent-hover: #a67f24;
+  --color-accent-soft: #faf3e0;
+
+  /* Semantic statuses */
+  --color-success: #0f6e56;
+  --color-success-soft: #ecfdf5;
+  --color-warning: #a67f24;
+  --color-warning-soft: #faf3e0;
+  --color-danger: #9f1239;
+  --color-danger-soft: #fff1f2;
+
+  /* Luxury Editorial Typography Pairing */
+  --font-display: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(2rem, 3vw, 2.85rem);
+  --text-3xl: clamp(2.5rem, 4.5vw, 3.9rem);
+  --text-hero: clamp(2.9rem, 5.8vw, 5.15rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(10, 34, 64, 0.05);
+  --shadow-sm: 0 6px 18px rgba(10, 34, 64, 0.08);
+  --shadow-lg: 0 22px 54px rgba(10, 34, 64, 0.18);
+
+  /* Layout metrics */
+  --container-max: 1336px;
+  --container-narrow: 880px;
+  --header-height: 78px;
+  --announcement-height: 36px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+
+  /* Layering */
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-ai: 70;
+}

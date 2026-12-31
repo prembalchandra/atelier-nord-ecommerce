@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_pillars_grids",
+  "info": {
+    "displayName": "Pillars Grid",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.brand-highlight"
+    }
+  }
+}

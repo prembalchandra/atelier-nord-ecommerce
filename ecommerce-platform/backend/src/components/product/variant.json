@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_product_variants",
+  "info": {
+    "displayName": "Product Variant",
+    "icon": "layers"
+  },
+  "options": {},
+  "attributes": {
+    "sku": { "type": "string", "required": true },
+    "label": { "type": "string", "required": true },
+    "colorName": { "type": "string" },
+    "colorHex": { "type": "string" },
+    "size": { "type": "string" },
+    "priceDelta": { "type": "decimal", "default": 0 },
+    "stockQuantity": { "type": "integer", "default": 0, "min": 0 }
+  }
+}

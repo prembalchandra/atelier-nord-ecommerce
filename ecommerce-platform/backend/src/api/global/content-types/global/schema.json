@@ -1,0 +1,93 @@
+{
+  "kind": "singleType",
+  "collectionName": "globals",
+  "info": {
+    "singularName": "global",
+    "pluralName": "globals",
+    "displayName": "Global Settings",
+    "description": "Site-wide branding, header navigation, announcement bar, footer, and AI assistant copy"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "siteName": { "type": "string", "required": true },
+    "siteTagline": { "type": "string" },
+    "currencyCode": { "type": "string", "default": "USD" },
+    "currencySymbol": { "type": "string", "default": "$" },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "footerLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "favicon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "announcementEnabled": { "type": "boolean", "default": true },
+    "announcementText": { "type": "string" },
+    "announcementHref": { "type": "string" },
+    "headerNav": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
+    },
+    "footerColumns": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.footer-column"
+    },
+    "footerTagline": { "type": "text" },
+    "copyrightText": { "type": "string" },
+    "contactEmail": { "type": "string" },
+    "contactPhone": { "type": "string" },
+    "contactAddress": { "type": "text" },
+    "brandHighlights": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.brand-highlight"
+    },
+    "freeShippingThreshold": { "type": "decimal", "default": 150 },
+    "standardShippingFee": { "type": "decimal", "default": 12 },
+    "expressShippingFee": { "type": "decimal", "default": 28 },
+    "searchPlaceholder": { "type": "string" },
+    "aiWidgetLabel": { "type": "string" },
+    "aiWelcomeMessage": { "type": "text" },
+    "defaultSeo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "trackingPageSections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.split-content",
+        "sections.metrics-band",
+        "sections.pillars-grid",
+        "sections.promo-banner",
+        "sections.testimonials",
+        "sections.newsletter",
+        "sections.faq-list"
+      ]
+    },
+    "wishlistPageSections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.split-content",
+        "sections.product-carousel",
+        "sections.metrics-band",
+        "sections.pillars-grid",
+        "sections.promo-banner",
+        "sections.testimonials",
+        "sections.faq-list",
+        "sections.newsletter"
+      ]
+    }
+  }
+}

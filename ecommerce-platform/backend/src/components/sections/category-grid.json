@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_category_grids",
+  "info": {
+    "displayName": "Category Grid",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    },
+    "maxItems": { "type": "integer", "default": 4 },
+    "categories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::category.category"
+    }
+  }
+}

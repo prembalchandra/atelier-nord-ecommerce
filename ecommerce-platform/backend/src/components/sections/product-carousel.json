@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_sections_product_carousels",
+  "info": {
+    "displayName": "Product Carousel",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "filterMode": {
+      "type": "enumeration",
+      "enum": ["featured", "bestseller", "new", "manual"],
+      "default": "featured"
+    },
+    "maxItems": { "type": "integer", "default": 8 },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    }
+  }
+}

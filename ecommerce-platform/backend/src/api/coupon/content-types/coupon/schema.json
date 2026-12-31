@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "coupons",
+  "info": {
+    "singularName": "coupon",
+    "pluralName": "coupons",
+    "displayName": "Coupon",
+    "description": "Promotional discount codes"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "code": { "type": "string", "required": true, "unique": true },
+    "description": { "type": "string" },
+    "discountType": {
+      "type": "enumeration",
+      "enum": ["percentage", "flat"],
+      "default": "percentage"
+    },
+    "value": { "type": "decimal", "required": true, "min": 0 },
+    "minOrderAmount": { "type": "decimal", "default": 0 },
+    "expiryDate": { "type": "datetime" },
+    "usageLimit": { "type": "integer", "default": 100 },
+    "usedCount": { "type": "integer", "default": 0 },
+    "isActive": { "type": "boolean", "default": true }
+  }
+}

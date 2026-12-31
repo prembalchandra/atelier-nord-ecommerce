@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sections_flash_sales",
+  "info": {
+    "displayName": "Flash Sale Section",
+    "icon": "clock"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "badgeLabel": { "type": "string", "required": true },
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "endsAt": { "type": "datetime", "required": true },
+    "liveViewersLabel": { "type": "string" },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    }
+  }
+}

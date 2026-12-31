@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_brand_highlights",
+  "info": {
+    "displayName": "Brand Highlight",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "string", "required": true },
+    "iconKey": {
+      "type": "enumeration",
+      "enum": ["shipping", "warranty", "returns", "craft", "support", "eco"],
+      "default": "craft"
+    }
+  }
+}

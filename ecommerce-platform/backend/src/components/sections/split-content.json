@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_sections_split_contents",
+  "info": {
+    "displayName": "Split Content",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "isVisible": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text", "required": true },
+    "secondaryDescription": { "type": "text" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlt": { "type": "string" },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["image-right", "image-left"],
+      "default": "image-right"
+    },
+    "tone": {
+      "type": "enumeration",
+      "enum": ["light", "stone"],
+      "default": "light"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    }
+  }
+}
