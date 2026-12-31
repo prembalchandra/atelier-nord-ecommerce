@@ -8,11 +8,18 @@ let strapiProtocol: 'http' | 'https' = 'http';
 try {
   const parsed = new URL(strapiUrl);
   strapiHost = parsed.hostname;
-  strapiPort = parsed.port || (parsed.protocol === 'https:' ? '443' : '80');
   strapiProtocol = parsed.protocol === 'https:' ? 'https' : 'http';
+  strapiPort = parsed.port || '';
 } catch {
   // Keep defaults when env var is malformed
 }
+
+const strapiRemotePattern = {
+  protocol: strapiProtocol,
+  hostname: strapiHost,
+  ...(strapiPort ? { port: strapiPort } : {}),
+  pathname: '/uploads/**',
+};
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -24,10 +31,10 @@ const nextConfig: NextConfig = {
     imageSizes: [64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,
     remotePatterns: [
+      strapiRemotePattern,
       {
-        protocol: strapiProtocol,
-        hostname: strapiHost,
-        port: strapiPort,
+        protocol: 'https',
+        hostname: '**.onrender.com',
         pathname: '/uploads/**',
       },
       {
